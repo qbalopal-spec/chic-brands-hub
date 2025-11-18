@@ -2,3 +2,6 @@ project_id = "kfmncrhygruqegvziiid"
 
 [functions.product-recommendations]
 verify_jwt = false
+
+[functions.generate-store-assets]
+verify_jwt = false
