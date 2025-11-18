@@ -10,6 +10,7 @@ import Products from "./pages/Products";
 import Stores from "./pages/Stores";
 import StoreDashboard from "./pages/StoreDashboard";
 import Cart from "./pages/Cart";
+import PopulateStores from "./pages/PopulateStores";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +29,7 @@ const App = () => (
             <Route path="/stores" element={<Stores />} />
             <Route path="/store-dashboard" element={<StoreDashboard />} />
             <Route path="/cart" element={<Cart />} />
+            <Route path="/populate-stores" element={<PopulateStores />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
