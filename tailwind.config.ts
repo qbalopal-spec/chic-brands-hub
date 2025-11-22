@@ -57,6 +57,11 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // Sporty vibrant colors
+        "electric-blue": "hsl(var(--electric-blue))",
+        "neon-green": "hsl(var(--neon-green))",
+        "energy-orange": "hsl(var(--energy-orange))",
+        "vibrant-purple": "hsl(var(--vibrant-purple))",
       },
       borderRadius: {
         lg: "var(--radius)",
