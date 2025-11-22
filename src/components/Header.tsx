@@ -38,24 +38,24 @@ export const Header = () => {
   });
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b-2 border-electric-blue/30 bg-background/90 backdrop-blur-lg shadow-[0_0_20px_hsl(205,100%,55%,0.1)]">
       <div className="container flex h-16 items-center justify-between px-4">
         <div className="flex items-center gap-6">
           <h1 
-            className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent cursor-pointer"
+            className="text-2xl font-black bg-gradient-to-r from-electric-blue via-vibrant-purple to-neon-green bg-clip-text text-transparent cursor-pointer hover:scale-105 transition-transform"
             onClick={() => navigate('/')}
           >
             {t('BrandHub', 'براند هب')}
           </h1>
-          <nav className="hidden md:flex gap-4">
-            <Button variant="ghost" onClick={() => navigate('/')}>
+          <nav className="hidden md:flex gap-2">
+            <Button variant="ghost" onClick={() => navigate('/')} className="font-semibold">
               <Home className="h-4 w-4 mr-2" />
               {t('Home', 'الرئيسية')}
             </Button>
-            <Button variant="ghost" onClick={() => navigate('/products')}>
+            <Button variant="ghost" onClick={() => navigate('/products')} className="font-semibold">
               {t('Products', 'المنتجات')}
             </Button>
-            <Button variant="ghost" onClick={() => navigate('/stores')}>
+            <Button variant="ghost" onClick={() => navigate('/stores')} className="font-semibold">
               <Store className="h-4 w-4 mr-2" />
               {t('Stores', 'المتاجر')}
             </Button>
@@ -63,32 +63,32 @@ export const Header = () => {
         </div>
         
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" onClick={toggleLanguage}>
+          <Button variant="ghost" size="icon" onClick={toggleLanguage} className="hover:text-electric-blue">
             <Languages className="h-5 w-5" />
           </Button>
           
           {user ? (
             <>
-              <Button variant="ghost" size="icon" onClick={() => navigate('/cart')} className="relative">
+              <Button variant="ghost" size="icon" onClick={() => navigate('/cart')} className="relative hover:text-electric-blue">
                 <ShoppingCart className="h-5 w-5" />
                 {cartCount > 0 && (
-                  <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs">
+                  <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs bg-neon-green text-background font-bold">
                     {cartCount}
                   </Badge>
                 )}
               </Button>
-              <Button variant="outline" onClick={() => navigate('/store-dashboard')}>
+              <Button variant="outline" onClick={() => navigate('/store-dashboard')} className="font-semibold">
                 {t('My Store', 'متجري')}
               </Button>
               <Button variant="ghost" onClick={async () => {
                 await supabase.auth.signOut();
                 navigate('/auth');
-              }}>
+              }} className="font-semibold">
                 {t('Logout', 'تسجيل خروج')}
               </Button>
             </>
           ) : (
-            <Button onClick={() => navigate('/auth')}>
+            <Button onClick={() => navigate('/auth')} className="font-bold">
               {t('Login', 'تسجيل دخول')}
             </Button>
           )}
